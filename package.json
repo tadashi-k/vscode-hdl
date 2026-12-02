@@ -42,8 +42,14 @@
       },
       {
         "id": "vhdl",
-        "aliases": ["VHDL", "vhdl"],
-        "extensions": [".vhd", ".vhdl"],
+        "aliases": [
+          "VHDL",
+          "vhdl"
+        ],
+        "extensions": [
+          ".vhd",
+          ".vhdl"
+        ],
         "configuration": "./vhdl-language-configuration.json"
       }
     ],
@@ -122,10 +128,18 @@
       {
         "language": "vhdl",
         "scopes": {
-          "hdlReg":       ["variable.other.variable.vhdl"],
-          "hdlWire":      ["variable.other.signal.vhdl"],
-          "hdlParameter": ["variable.other.constant.vhdl"],
-          "hdlModule":    ["entity.name.type.entity.vhdl"]
+          "hdlReg": [
+            "variable.other.variable.vhdl"
+          ],
+          "hdlWire": [
+            "variable.other.signal.vhdl"
+          ],
+          "hdlParameter": [
+            "variable.other.constant.vhdl"
+          ],
+          "hdlModule": [
+            "entity.name.type.entity.vhdl"
+          ]
         }
       }
     ],
@@ -161,5 +175,8 @@
     "ts-node": "^10.9.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }
