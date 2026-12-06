@@ -2,12 +2,13 @@
   "name": "hdl-language-support",
   "displayName": "Verilog/VHDL Support",
   "description": "Verilog/VHDL support for VS Code",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "publisher": "Tadashi",
   "repository": {
     "type": "git",
     "url": "https://github.com/tadashi-k/vscode-hdl.git"
   },
+  "icon": "images/icon.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.60.0"

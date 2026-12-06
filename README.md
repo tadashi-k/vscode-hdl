@@ -378,6 +378,10 @@ To test this extension locally:
 3. Open a `.v` or `.vhd` file to see the syntax highlighting and symbol extraction in action
 4. Use the command "Verilog: Show Symbols Database" to view extracted symbols
 
+## Attribution
+
+The extension icon is based on the [Chip Component](https://www.svgrepo.com/svg/383137/chip-component) icon from [SVG Repo](https://www.svgrepo.com/), modified with white strokes on a rounded VS Code blue background.
+
 ## License
 
 MIT
