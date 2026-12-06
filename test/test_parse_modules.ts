@@ -108,12 +108,12 @@ console.log('\nTest: parseModules on full_adder.v');
     assert(dff?.ports.length === 3, 'dff has 3 ports');
 }
 
-// ── Test 3: test_paramter.v – parameter evaluation including ternary ───────
+// ── Test 3: test_parameter.v – parameter evaluation including ternary ───────
 
-console.log('\nTest: parseModules on test_paramter.v');
+console.log('\nTest: parseModules on test_parameter.v');
 {
     const db = new ModuleDatabase();
-    parser.parseModules(makeDoc('test_paramter.v'), db);
+    parser.parseModules(makeDoc('test_parameter.v'), db);
     const modules = db.getAllModules();
 
     assert(modules.length >= 1, 'finds at least one module');
