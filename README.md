@@ -2,11 +2,27 @@
 
 A Visual Studio Code extension that provides syntax highlighting, symbol extraction, goto definition, and syntax error detection for Verilog (`*.v`) and VHDL (`*.vhd`, `*.vhdl`) files.
 
+## Screenshot
+
+### Verilog
+
+![Port width mismatch warning in the editor](images/verilog.png)
+- Highlighting
+- Outline View
+- Hover Warning
+
+### VHDL
+![Port width mismatch warning in the editor](images/vhdl.png)
+- Highlighting
+- Outline View
+- Hover Information
+
 ## Features
 
 ### Verilog
 
 - **Syntax Highlighting**: Comprehensive syntax highlighting for Verilog reserved words
+- **Semantic Highlighting**: Showing different color between 'reg' and 'wire'
 - **Syntax Error Detection**: Real-time parsing and error detection with diagnostics displayed in the editor
 - **Enhanced Symbol Extraction**: Automatically extracts and stores Verilog symbols with detailed information
   - Module names
@@ -32,7 +48,6 @@ A Visual Studio Code extension that provides syntax highlighting, symbol extract
 - **Outline View**: Hierarchical symbol tree showing entities with their ports and internal signals
 - **Hover Information**: Shows port mode and type (e.g., `input std_logic_vector(7 downto 0)`)
 - **Goto Definition**: Navigate to port, signal, constant, and generic declarations within the same file or across the workspace
-- **Code Completion**: Auto-generates component instantiation snippets with full generic maps and port maps
 - **File Detection**: Automatically detects and activates for `*.vhd` and `*.vhdl` files
 
 ## Verilog Parser and Syntax Error Detection
