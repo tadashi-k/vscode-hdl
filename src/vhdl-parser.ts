@@ -200,17 +200,17 @@ class VhdlSymbolVisitor extends Vhdl2008Visitor {
     visitInterface_signal_declaration(ctx: any): any {
         if (!this._currentModule || this._inComponentDeclaration) return null;
 
-        const idList = ctx.identifier_list ? ctx.identifier_list() : null;
-        const names: string[] = idList
-            ? idList.identifier().map((id: any) => id.getText())
-            : [ctx.identifier ? ctx.identifier(0).getText() : 'unknown'];
-
         const modeCtx = ctx.mode_rule ? ctx.mode_rule() : null;
         const direction = vhdlModeToDirection(modeCtx ? modeCtx.getText() : 'in');
-        const line = ctx.start.line - 1;
-        const character = ctx.start.column;
+        const idList = ctx.identifier_list ? ctx.identifier_list() : null;
+        const ids: any[] = idList ? idList.identifier() : [];
 
-        for (const name of names) {
+        if (ids.length === 0) ids.push(null);
+        for (const id of ids) {
+            const name = id ? id.getText() : 'unknown';
+            // Position on the identifier itself, not the optional SIGNAL keyword.
+            const line = id ? id.start.line - 1 : ctx.start.line - 1;
+            const character = id ? id.start.column : ctx.start.column;
             const typeText = ctx.subtype_indication ? ctx.subtype_indication().getText() : '';
             const bitRange = parseVhdlBitRange(typeText);
             this._currentModule.addPort({ name, direction, line, character, bitRange });
@@ -228,19 +228,19 @@ class VhdlSymbolVisitor extends Vhdl2008Visitor {
         if (!this._currentModule || this._inComponentDeclaration) return null;
 
         const idList = ctx.identifier_list ? ctx.identifier_list() : null;
-        const names: string[] = idList
-            ? idList.identifier().map((id: any) => id.getText())
-            : [ctx.identifier ? ctx.identifier(0).getText() : 'unknown'];
-
-        const line = ctx.start.line - 1;
-        const character = ctx.start.column;
+        const ids: any[] = idList ? idList.identifier() : [];
         const typeText = ctx.subtype_indication ? ctx.subtype_indication().getText() : '';
 
         // Inside a port_clause the grammar reuses interface_constant_declaration
         // for `in`-mode ports (the CONSTANT keyword and IN keyword are both optional).
         // Treat those as input ports instead of generics.
         if (this._inPortClause) {
-            for (const name of names) {
+            if (ids.length === 0) ids.push(null);
+            for (const id of ids) {
+                const name = id ? id.getText() : 'unknown';
+                // Position on the identifier itself, not the optional CONSTANT keyword.
+                const line = id ? id.start.line - 1 : ctx.start.line - 1;
+                const character = id ? id.start.column : ctx.start.column;
                 const bitRange = parseVhdlBitRange(typeText);
                 this._currentModule.addPort({ name, direction: 'input', line, character, bitRange });
                 const desc = `input   ${name} : ${typeText}`;
@@ -254,7 +254,12 @@ class VhdlSymbolVisitor extends Vhdl2008Visitor {
         const exprText = ctx.expression?.()?.getText() ?? '';
         const defaultValue = exprText !== '' ? (parseInt(exprText, 10) || null) : null;
 
-        for (const name of names) {
+        if (ids.length === 0) ids.push(null);
+        for (const id of ids) {
+            const name = id ? id.getText() : 'unknown';
+            // Position on the identifier itself, not the optional CONSTANT keyword.
+            const line = id ? id.start.line - 1 : ctx.start.line - 1;
+            const character = id ? id.start.column : ctx.start.column;
             const param = new Parameter();
             param.name = name;
             param.line = line;
@@ -328,15 +333,15 @@ class VhdlSymbolVisitor extends Vhdl2008Visitor {
         if (!this._currentModule || this._parseModulesOnly) return null;
 
         const idList = ctx.identifier_list ? ctx.identifier_list() : null;
-        const names: string[] = idList
-            ? idList.identifier().map((id: any) => id.getText())
-            : [ctx.identifier ? ctx.identifier(0).getText() : 'unknown'];
-
-        const line = ctx.start.line - 1;
-        const character = ctx.start.column;
+        const ids: any[] = idList ? idList.identifier() : [];
         const typeText = ctx.subtype_indication ? ctx.subtype_indication().getText() : '';
 
-        for (const name of names) {
+        if (ids.length === 0) ids.push(null);
+        for (const id of ids) {
+            const name = id ? id.getText() : 'unknown';
+            // Position on the identifier itself, not the SIGNAL keyword.
+            const line = id ? id.start.line - 1 : ctx.start.line - 1;
+            const character = id ? id.start.column : ctx.start.column;
             const desc = `signal  ${name} : ${typeText}`;
             const def = new Definition(name, line, character, 'wire', desc);
             this._currentModule.addDefinition(def);
@@ -352,15 +357,15 @@ class VhdlSymbolVisitor extends Vhdl2008Visitor {
         if (!this._currentModule || this._parseModulesOnly) return null;
 
         const idList = ctx.identifier_list ? ctx.identifier_list() : null;
-        const names: string[] = idList
-            ? idList.identifier().map((id: any) => id.getText())
-            : [ctx.identifier ? ctx.identifier(0).getText() : 'unknown'];
-
-        const line = ctx.start.line - 1;
-        const character = ctx.start.column;
+        const ids: any[] = idList ? idList.identifier() : [];
         const typeText = ctx.subtype_indication ? ctx.subtype_indication().getText() : '';
 
-        for (const name of names) {
+        if (ids.length === 0) ids.push(null);
+        for (const id of ids) {
+            const name = id ? id.getText() : 'unknown';
+            // Position on the identifier itself, not the (SHARED) VARIABLE keyword.
+            const line = id ? id.start.line - 1 : ctx.start.line - 1;
+            const character = id ? id.start.column : ctx.start.column;
             const desc = `variable  ${name} : ${typeText}`;
             const def = new Definition(name, line, character, 'reg', desc);
             this._currentModule.addDefinition(def);
@@ -376,16 +381,16 @@ class VhdlSymbolVisitor extends Vhdl2008Visitor {
         if (!this._currentModule || this._parseModulesOnly) return null;
 
         const idList = ctx.identifier_list ? ctx.identifier_list() : null;
-        const names: string[] = idList
-            ? idList.identifier().map((id: any) => id.getText())
-            : [ctx.identifier ? ctx.identifier(0).getText() : 'unknown'];
-
-        const line = ctx.start.line - 1;
-        const character = ctx.start.column;
+        const ids: any[] = idList ? idList.identifier() : [];
         const typeText = ctx.subtype_indication ? ctx.subtype_indication().getText() : '';
         const exprText = ctx.expression?.()?.getText() ?? '';
 
-        for (const name of names) {
+        if (ids.length === 0) ids.push(null);
+        for (const id of ids) {
+            const name = id ? id.getText() : 'unknown';
+            // Position on the identifier itself, not the CONSTANT keyword.
+            const line = id ? id.start.line - 1 : ctx.start.line - 1;
+            const character = id ? id.start.column : ctx.start.column;
             const param = new Parameter();
             param.name = name;
             param.line = line;
@@ -491,10 +496,27 @@ class VhdlSymbolVisitor extends Vhdl2008Visitor {
 
         if (entityName) {
             this.allModuleRefs.add(entityName);
+
+            // Locate the instantiated unit's name token so W5 can point at the
+            // component/entity name rather than the instance label.
+            let moduleNameLine = ctx.start.line - 1;
+            let moduleNameCharacter = ctx.start.column;
+            if (unitCtx) {
+                const unitNameCtx = unitCtx.name ? unitCtx.name() : null;
+                if (unitNameCtx) {
+                    moduleNameLine = unitNameCtx.start.line - 1;
+                    moduleNameCharacter = unitNameCtx.start.column;
+                    // For `entity work.foo` the referenced entity is `foo`;
+                    // skip the library prefix so the diagnostic points at the name.
+                    const nameText = unitNameCtx.getText().toLowerCase();
+                    const nameIdx = nameText.lastIndexOf(entityName);
+                    if (nameIdx > 0) { moduleNameCharacter += nameIdx; }
+                }
+            }
             const inst = new Instance(
                 instanceName, entityName,
                 ctx.start.line - 1, ctx.start.column,
-                ctx.start.line - 1, ctx.start.column
+                moduleNameLine, moduleNameCharacter
             );
             this._currentModule.instanceList.push(inst);
             this._instanceList.push(inst);
@@ -622,8 +644,8 @@ class VhdlSymbolVisitor extends Vhdl2008Visitor {
             for (const inst of module.instanceList) {
                 if (!moduleDatabase.getModule(inst.moduleName)) {
                     this.warnings.push({
-                        line: inst.line,
-                        character: inst.character,
+                        line: inst.moduleNameLine,
+                        character: inst.moduleNameCharacter,
                         length: inst.moduleName.length,
                         message: `VHDL-W5: Entity '${inst.moduleName}' is not defined in the module database`,
                         severity: vscode.DiagnosticSeverity.Warning,
